@@ -1,0 +1,32 @@
+# 週日「旅遊冷知識」題庫：機器人每週日取 1～2 題「verified: true」且還沒推過的題目
+# 建議自己查證後再把 verified 改成 true（新聞來源可貼在 source）
+# 題庫用完會自動改用新聞
+
+- id: sg-gum
+  title: 新加坡不能買口香糖？
+  body: 新加坡自 1992 年起禁止一般口香糖的進口與販售，只有醫療用途（如戒菸、牙齒保健）的口香糖可在藥局購買。入境別帶一大包過去！
+  country: 新加坡
+  source: ""
+  verified: true
+
+- id: jp-tip
+  title: 在日本給小費反而尷尬
+  body: 日本餐廳與計程車一般沒有給小費的習慣，服務費已含在價格內；硬塞小費時店員常會追出來退還。
+  country: 日本
+  source: ""
+  verified: true
+
+- id: kr-bowl
+  title: 韓國吃飯別端起碗
+  body: 韓國餐桌禮儀中，飯碗通常放在桌上用湯匙吃，不像台灣、日本習慣把碗端起來；金屬碗也很燙，端不起來。
+  country: 韓國
+  source: ""
+  verified: true
+
+# 範本（查證後把 verified 改成 true）
+- id: template-001
+  title: （標題）
+  body: （內容，建議 80 字以內）
+  country: （國家）
+  source: （來源連結）
+  verified: false

@@ -1,0 +1,94 @@
+# 每週輪播表：weekday 0=週一 ... 6=週日
+# keywords：Google News RSS 搜尋關鍵字（每天輪流用，可自行增減）
+# themes：Flex 封面上顯示的主打主題
+# gallery：images/ 底下的資料夾名稱（放自己畫的封面圖，每日輪播）
+
+lookback_days: 7        # 只抓最近幾天的新聞
+items_per_day: 4        # 每天推幾則內容（封面另計，全部塞在同 1 則 Flex）
+history_keep_days: 90   # 已推過的連結保留幾天以免重複
+
+days:
+  0:
+    label: 週一｜日本日
+    emoji: "🍜"
+    countries: [日本]
+    themes: [美食, 超商新品]
+    gallery: japan
+    keywords:
+      - 日本 超商 新品
+      - 日本 拉麵 名店
+      - 日本 便利商店 限定
+      - 東京 美食 新開幕
+      - 大阪 美食 排隊
+  1:
+    label: 週二｜韓國日
+    emoji: "☕"
+    countries: [韓國]
+    themes: [咖啡廳, 藥妝伴手禮]
+    gallery: korea
+    keywords:
+      - 首爾 咖啡廳 新開
+      - 聖水洞 咖啡廳
+      - 韓國 美妝 必買
+      - 韓國 伴手禮 推薦
+      - 釜山 景點
+  2:
+    label: 週三｜澳洲日
+    emoji: "🦘"
+    countries: [澳洲]
+    themes: [自然奇景, 超市必買]
+    gallery: australia
+    keywords:
+      - 澳洲 旅遊 景點
+      - 澳洲 超市 必買
+      - 雪梨 景點
+      - 墨爾本 美食
+      - 澳洲 自然 奇景
+  3:
+    label: 週四｜泰越日
+    emoji: "🌴"
+    countries: [泰國, 越南]
+    themes: [夜市小吃, 渡假景點]
+    gallery: thai_vietnam
+    keywords:
+      - 曼谷 夜市
+      - 泰國 旅遊 景點
+      - 越南 旅遊 美食
+      - 峴港 景點
+      - 富國島 旅遊
+  4:
+    label: 週五｜港星日
+    emoji: "🏙️"
+    countries: [香港, 新加坡]
+    themes: [週末快閃, 在地文化]
+    gallery: hk_sg
+    keywords:
+      - 香港 旅遊 新景點
+      - 香港 茶餐廳
+      - 新加坡 旅遊 景點
+      - 新加坡 美食
+      - 香港 週末 快閃
+  5:
+    label: 週六｜中國日
+    emoji: "🏯"
+    countries: [中國]
+    themes: [壯麗風景, 特色料理]
+    gallery: china
+    keywords:
+      - 中國 旅遊 古鎮
+      - 大陸 旅遊 景點 台灣旅客
+      - 中國 特色 小吃
+      - 雲南 旅遊
+      - 上海 旅遊 美食
+  6:
+    label: 週日｜跨國特輯
+    emoji: "🌏"
+    countries: [跨國]
+    themes: [旅遊冷知識]
+    gallery: special
+    use_trivia: true      # 週日優先從 data/trivia.yaml 取冷知識
+    keywords:
+      - 出國 旅遊 規定 注意
+      - 機場 免稅店 必買
+      - 出國 冷知識
+      - 海外 旅遊 禁忌

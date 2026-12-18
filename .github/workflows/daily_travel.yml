@@ -1,0 +1,52 @@
+name: Daily Travel Info
+
+on:
+  workflow_dispatch:          # 給 cron-job.org 觸發，或手動按 Run workflow
+    inputs:
+      dry_run:
+        description: "只預覽不推播（1=是）"
+        default: "0"
+      force_weekday:
+        description: "測試用：指定星期（0=週一…6=週日，空白=今天）"
+        default: ""
+  # 備援：GitHub 內建排程（UTC，01:00 = 台灣 09:00；可能延遲，主力用 cron-job.org）
+  # schedule:
+  #   - cron: "0 1 * * *"
+
+permissions:
+  contents: write             # 要把 data/history.json 寫回 repo（防重複推播）
+
+concurrency:
+  group: daily-travel
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_TO: ${{ secrets.LINE_TO }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+          FORCE_WEEKDAY: ${{ github.event.inputs.force_weekday }}
+        run: python bot/main.py
+
+      - name: Save history
+        if: ${{ github.event.inputs.dry_run != '1' }}
+        run: |
+          git config user.name "travel-bot"
+          git config user.email "travel-bot@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || git commit -m "history $(date -u +%F)"
+          git push
