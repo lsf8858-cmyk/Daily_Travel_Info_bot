@@ -38,6 +38,9 @@ jobs:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_TO: ${{ secrets.LINE_TO }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 測試（dry_run=1）用 GEMINI_MODEL_TEST（如 Flash Lite），正式推播用 GEMINI_MODEL
+          # 在 Settings → Secrets and variables → Actions → Variables 設定，可用逗號列備援模型
+          GEMINI_MODEL: ${{ github.event.inputs.dry_run == '1' && vars.GEMINI_MODEL_TEST || vars.GEMINI_MODEL }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
           FORCE_WEEKDAY: ${{ github.event.inputs.force_weekday }}
         run: python bot/main.py

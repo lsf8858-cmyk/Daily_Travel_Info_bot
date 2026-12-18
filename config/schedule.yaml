@@ -1,94 +1,158 @@
-# 每週輪播表：weekday 0=週一 ... 6=週日
-# keywords：Google News RSS 搜尋關鍵字（每天輪流用，可自行增減）
-# themes：Flex 封面上顯示的主打主題
-# gallery：images/ 底下的資料夾名稱（放自己畫的封面圖，每日輪播）
+# 每週輪播表：0=週一 ... 6=週日
+#
+# domestic_keywords：台灣媒體（Google News 繁中版）搜尋關鍵字
+# foreign：當地／英文媒體（Google News 該國版本）搜尋設定
+# knowledge：每日 3 則小知識的取材來源（中文維基百科）
+#   seeds：指定條目名稱（優先用完）
+#   wiki_categories：維基分類，seeds 用完後從分類隨機挑條目
+#   每個 key（美食、節慶…）會對應 images/icons/<key>.png 小插圖
 
-lookback_days: 7        # 只抓最近幾天的新聞
-items_per_day: 4        # 每天推幾則內容（封面另計，全部塞在同 1 則 Flex）
-history_keep_days: 90   # 已推過的連結保留幾天以免重複
+lookback_days: 7
+domestic_count: 10        # 台灣媒體報導則數
+foreign_count: 5          # 當地媒體則數
+knowledge_count: 3        # 小知識則數
+history_keep_days: 120
+
+# 標題含這些字 → 優先（美食、景點）
+priority_words:
+  美食: [美食, 必吃, 小吃, 餐廳, 拉麵, 甜點, 咖啡, 麵包, 料理, 夜市, 超商, 便利商店, 新品, 限定, 早餐, 燒肉, 火鍋, 啤酒,
+        food, restaurant, cafe, dessert, ramen, street food, bakery, dish]
+  景點: [景點, 秘境, 絕景, 打卡, 公園, 神社, 寺, 海灘, 島, 步道, 夜景, 城堡, 博物館, 美術館, 花季, 櫻花, 楓葉, 雪景, 市集, 新開幕,
+        attraction, scenic, beach, park, temple, castle, museum, festival, market, hidden gem, hike]
 
 days:
   0:
-    label: 週一｜日本日
+    label: 日本日
     emoji: "🍜"
     countries: [日本]
     themes: [美食, 超商新品]
+    route: [TPE, NRT]
+    color: "#D94F5C"
     gallery: japan
-    keywords:
-      - 日本 超商 新品
-      - 日本 拉麵 名店
-      - 日本 便利商店 限定
-      - 東京 美食 新開幕
-      - 大阪 美食 排隊
+    domestic_keywords: [日本 美食, 日本 景點, 日本 超商 新品, 東京 新開幕, 大阪 京都 景點, 日本 拉麵]
+    foreign: {hl: en-US, gl: US, ceid: "US:en", keywords: [Japan food travel, Tokyo new restaurant, Japan travel destination, Japan konbini new]}
+    knowledge:
+      seeds:
+        美食: [拉麵, 章魚燒, 鯛魚燒, 便當, 御好燒]
+        節慶: [祇園祭, 七夕, 盂蘭盆節]
+        自然: [富士山, 屋久島]
+        歷史: [姬路城, 金閣寺]
+        文化: [錢湯, 招財貓, 自動販賣機]
+      wiki_categories:
+        美食: [Category:日本料理]
+        節慶: [Category:日本節日]
+        自然: [Category:日本國家公園]
+        歷史: [Category:日本城堡]
   1:
-    label: 週二｜韓國日
+    label: 韓國日
     emoji: "☕"
     countries: [韓國]
     themes: [咖啡廳, 藥妝伴手禮]
+    route: [TPE, ICN]
+    color: "#7A5CC2"
     gallery: korea
-    keywords:
-      - 首爾 咖啡廳 新開
-      - 聖水洞 咖啡廳
-      - 韓國 美妝 必買
-      - 韓國 伴手禮 推薦
-      - 釜山 景點
+    domestic_keywords: [韓國 美食, 首爾 咖啡廳, 韓國 景點, 韓國 美妝 必買, 釜山 美食 景點]
+    foreign: {hl: en-US, gl: US, ceid: "US:en", keywords: [Seoul cafe, Korea food travel, Korea travel destination, Busan travel]}
+    knowledge:
+      seeds:
+        美食: [拌飯, 泡菜, 韓式炸雞, 辣炒年糕, 參雞湯]
+        節慶: [秋夕, 春節 (韓國)]
+        自然: [濟州島, 雪嶽山]
+        歷史: [景福宮, 昌德宮]
+        文化: [韓服, 汗蒸幕, 韓文]
+      wiki_categories:
+        美食: [Category:朝鮮半島飲食]
+        歷史: [Category:韓國宮殿]
   2:
-    label: 週三｜澳洲日
+    label: 澳洲日
     emoji: "🦘"
     countries: [澳洲]
     themes: [自然奇景, 超市必買]
+    route: [TPE, SYD]
+    color: "#E08A2E"
     gallery: australia
-    keywords:
-      - 澳洲 旅遊 景點
-      - 澳洲 超市 必買
-      - 雪梨 景點
-      - 墨爾本 美食
-      - 澳洲 自然 奇景
+    domestic_keywords: [澳洲 旅遊, 澳洲 景點, 澳洲 美食, 雪梨 墨爾本 景點, 澳洲 超市 必買]
+    foreign: {hl: en-AU, gl: AU, ceid: "AU:en", keywords: [Australia travel destination, Sydney new restaurant, Melbourne food, Australia national park]}
+    knowledge:
+      seeds:
+        美食: [維吉麥, 澳紐軍團餅乾, 帕夫洛娃蛋糕]
+        自然: [大堡礁, 烏魯魯, 十二使徒岩, 無尾熊, 袋鼠, 鴨嘴獸]
+        歷史: [雪梨歌劇院, 雪梨港灣大橋]
+        節慶: [澳紐軍團日, 澳洲日]
+      wiki_categories:
+        自然: [Category:澳大利亞國家公園]
   3:
-    label: 週四｜泰越日
+    label: 泰越日
     emoji: "🌴"
     countries: [泰國, 越南]
     themes: [夜市小吃, 渡假景點]
+    route: [TPE, BKK]
+    color: "#2E9E5B"
     gallery: thai_vietnam
-    keywords:
-      - 曼谷 夜市
-      - 泰國 旅遊 景點
-      - 越南 旅遊 美食
-      - 峴港 景點
-      - 富國島 旅遊
+    domestic_keywords: [泰國 美食, 曼谷 夜市, 泰國 景點, 越南 美食, 越南 景點, 峴港 富國島]
+    foreign: {hl: en-US, gl: US, ceid: "US:en", keywords: [Bangkok food, Thailand travel destination, Vietnam food travel, Da Nang travel]}
+    knowledge:
+      seeds:
+        美食: [冬蔭功, 泰式炒河粉, 越南河粉, 越南法國麵包, 芒果糯米飯]
+        節慶: [宋干節, 水燈節]
+        自然: [下龍灣, 普吉島]
+        歷史: [大皇宮 (曼谷), 會安古鎮, 臥佛寺]
+        文化: [嘟嘟車, 奧黛]
+      wiki_categories:
+        美食: [Category:泰國飲食, Category:越南飲食]
   4:
-    label: 週五｜港星日
+    label: 港星日
     emoji: "🏙️"
     countries: [香港, 新加坡]
     themes: [週末快閃, 在地文化]
+    route: [TPE, HKG]
+    color: "#2F6FD6"
     gallery: hk_sg
-    keywords:
-      - 香港 旅遊 新景點
-      - 香港 茶餐廳
-      - 新加坡 旅遊 景點
-      - 新加坡 美食
-      - 香港 週末 快閃
+    domestic_keywords: [香港 美食, 香港 景點, 香港 茶餐廳, 新加坡 美食, 新加坡 景點]
+    foreign: {hl: en-SG, gl: SG, ceid: "SG:en", keywords: [Singapore food, Singapore new attraction, Hong Kong food, Hong Kong travel]}
+    knowledge:
+      seeds:
+        美食: [港式奶茶, 菠蘿包, 海南雞飯, 肉骨茶, 叻沙]
+        文化: [香港電車, 天星小輪, 小販中心, 魚尾獅]
+        自然: [濱海灣花園, 太平山 (香港)]
+        歷史: [莱佛士酒店]
+      wiki_categories:
+        美食: [Category:香港飲食, Category:新加坡飲食]
   5:
-    label: 週六｜中國日
+    label: 中國日
     emoji: "🏯"
     countries: [中國]
     themes: [壯麗風景, 特色料理]
+    route: [TPE, PVG]
+    color: "#C0392B"
     gallery: china
-    keywords:
-      - 中國 旅遊 古鎮
-      - 大陸 旅遊 景點 台灣旅客
-      - 中國 特色 小吃
-      - 雲南 旅遊
-      - 上海 旅遊 美食
+    domestic_keywords: [大陸 旅遊 景點, 中國 古鎮, 上海 美食, 中國 特色 小吃, 雲南 旅遊]
+    foreign: {hl: en-US, gl: US, ceid: "US:en", keywords: [China travel destination, Chinese food travel, Shanghai travel, China scenic]}
+    knowledge:
+      seeds:
+        美食: [北京烤鴨, 小籠包, 火鍋, 蘭州拉麵, 肉夾饃]
+        自然: [張家界國家森林公園, 九寨溝, 桂林山水]
+        歷史: [萬里長城, 秦始皇陵兵馬俑, 故宮]
+        節慶: [端午節, 中秋節]
+      wiki_categories:
+        美食: [Category:中國菜]
   6:
-    label: 週日｜跨國特輯
-    emoji: "🌏"
-    countries: [跨國]
-    themes: [旅遊冷知識]
-    gallery: special
-    use_trivia: true      # 週日優先從 data/trivia.yaml 取冷知識
-    keywords:
-      - 出國 旅遊 規定 注意
-      - 機場 免稅店 必買
-      - 出國 冷知識
-      - 海外 旅遊 禁忌
+    label: 德國日
+    emoji: "🥨"
+    countries: [德國]
+    themes: [啤酒香腸, 城堡小鎮]
+    route: [TPE, FRA]
+    color: "#3D3D3D"
+    gallery: germany
+    domestic_keywords: [德國 旅遊, 德國 美食, 德國 聖誕市集, 德國 城堡, 慕尼黑 柏林 景點]
+    foreign: {hl: en-US, gl: US, ceid: "US:en", keywords: [Germany travel destination, German food, Christmas market Germany, Berlin Munich travel]}
+    knowledge:
+      seeds:
+        美食: [椒鹽卷餅, 黑森林蛋糕, 德國香腸, 酸菜, 咖哩香腸]
+        節慶: [慕尼黑啤酒節, 聖誕市集]
+        自然: [黑森林, 國王湖]
+        歷史: [新天鵝堡, 科隆主教座堂, 柏林圍牆, 布蘭登堡門]
+        文化: [德國高速公路]
+      wiki_categories:
+        歷史: [Category:德國城堡]
+        美食: [Category:德國飲食]
